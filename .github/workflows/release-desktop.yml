@@ -87,7 +87,7 @@ jobs:
             apps/mmi-studio-desktop/dist-packages/linux/*.tar.gz
 
   build-windows:
-    name: Build Windows Application (.exe / .zip)
+    name: Build Windows Tauri Installer (.exe)
     runs-on: windows-latest
     steps:
       - name: Checkout Codebase
@@ -99,32 +99,27 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: apps/mmi-studio-desktop/package-lock.json
+
+      - name: Install NSIS
+        run: choco install nsis --yes --no-progress
 
       - name: Install Frontend Dependencies
         working-directory: apps/mmi-studio-desktop
         run: npm ci
 
-      - name: Build Frontend & Backend
-        shell: bash
-        run: |
-          cd apps/mmi-studio-desktop && npm run build
-          cargo build --release --manifest-path src-tauri/Cargo.toml
+      - name: Build Tauri Desktop Installer
+        working-directory: apps/mmi-studio-desktop
+        run: npm run tauri:build
 
-      - name: Package Windows Installer & ZIP
-        shell: bash
-        run: |
-          ./apps/mmi-studio-desktop/scripts/package-windows.sh
-
-      - name: Upload Windows Artifacts
+      - name: Upload Windows Installer
         uses: actions/upload-artifact@v4
         with:
-          name: windows-desktop-bundle
-          path: |
-            apps/mmi-studio-desktop/dist-packages/windows/*.exe
-            apps/mmi-studio-desktop/dist-packages/windows/*.zip
+          name: audi-mmi-studio-windows-installer
+          path: target/release/bundle/nsis/*.exe
+          if-no-files-found: error
 
   publish-release:
     name: Publish Release Assets to GitHub
