@@ -9,6 +9,7 @@ on:
       - "crates/**"
       - "Cargo.toml"
       - "Cargo.lock"
+      - "docs/research/**"
       - ".github/workflows/windows-tauri-build.yml"
   workflow_dispatch:
 
