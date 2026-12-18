@@ -45,7 +45,7 @@ fn main() {
         }
     }
 
-    println!("Audi MMI Studio Desktop Workstation v0.1.0");
-    println!("Architecture: Native Desktop Shell (Tauri v2 / React 19)");
-    println!("IPC Boundary: Strongly-typed JSON schema with QNX & FLDB engines");
+    tauri::Builder::default()
+        .run(tauri::generate_context!())
+        .expect("error while running Audi MMI Studio");
 }
