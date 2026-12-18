@@ -6,8 +6,10 @@ authors.workspace = true
 license.workspace = true
 description = "Desktop engineering workstation for Audi MMI Studio"
 default-run = "mmi-studio-desktop"
+build = "build.rs"
 
 [dependencies]
+tauri = { version = "2", features = [] }
 mmi-core = { path = "../../../crates/mmi-core" }
 mmi-formats = { path = "../../../crates/mmi-formats" }
 mmi-assets = { path = "../../../crates/mmi-assets" }
@@ -26,6 +28,9 @@ tracing.workspace = true
 blake3.workspace = true
 hex.workspace = true
 image.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
 
 [dev-dependencies]
 tempfile.workspace = true
